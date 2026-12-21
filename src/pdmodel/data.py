@@ -20,19 +20,24 @@ STATUS = ["PAY_0", "PAY_2", "PAY_3", "PAY_4", "PAY_5", "PAY_6"]
 
 def load_raw(cache_dir: str | Path = "data") -> pd.DataFrame:
     path = Path(cache_dir) / "credit_card.csv"
+
     if not path.exists():
         path.parent.mkdir(parents=True, exist_ok=True)
         tmp = path.with_suffix(".part")
         urllib.request.urlretrieve(URL, tmp)
         tmp.replace(path)
+
     raw = pd.read_csv(path, index_col="ID")
+
     if raw.isna().any().any() or not raw[TARGET].isin([0, 1]).all():
         raise ValueError("unexpected content in the downloaded data")
+
     return raw
 
 
 def build_features(raw: pd.DataFrame) -> pd.DataFrame:
     """Behavioural features observed before the default month."""
+
     limit = raw["LIMIT_BAL"].astype(float)
     bills = raw[[f"BILL_AMT{i}" for i in range(1, 7)]].astype(float).to_numpy()
     payments = raw[[f"PAY_AMT{i}" for i in range(1, 7)]].astype(float).to_numpy()
@@ -42,6 +47,7 @@ def build_features(raw: pd.DataFrame) -> pd.DataFrame:
     due = np.maximum(bills[:, 1:], 0.0).sum(axis=1)
     paid = payments[:, :-1].sum(axis=1)
     ratio = np.where(due > 0, np.minimum(paid / np.where(due > 0, due, 1.0), 1.0), 1.0)
+
     return pd.DataFrame(
         {
             "limit": limit,
