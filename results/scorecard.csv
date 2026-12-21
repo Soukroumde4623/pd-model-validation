@@ -1,0 +1,6 @@
+,coefficient,std_error,p_value,information_value
+intercept,-1.25907,0.02228,0.00000,
+limit,0.53147,0.05200,0.00000,0.19194
+latest_delay,0.59130,0.03108,0.00000,0.87523
+months_late,0.47394,0.03323,0.00000,0.85534
+last_payment_to_limit,0.29743,0.06043,0.00000,0.13169

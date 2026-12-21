@@ -1,0 +1,10 @@
+,value
+AUC development,0.764 (0.754 to 0.774)
+AUC validation,0.757 (0.742 to 0.771)
+"AUC validation, grades only",0.754 (0.740 to 0.768)
+"AUC validation, boosting challenger",0.779 (0.765 to 0.792)
+Kolmogorov-Smirnov,0.407
+Hosmer-Lemeshow p-value,0.948
+Brier score,0.1384
+Stability index,0.0015
+Herfindahl index,0.053
